@@ -30,7 +30,7 @@ function posePlay(game) {
   game.scan.progress = 0.62;
   tirta.scanned = 1;
   const bara = game.sector.planets.find((p) => p.id === 'bara');
-  bara.scanned = 1;
+  bara.scanned = 2; // Bara fully charted, so the survey meter reads 9%
   seedLog(game, [
     'Basalt ore field on Bara: fresh lava exposed a rich vein. +15 Ore.',
     'Plankton bloom on Tirta: a glowing bloom on the night side. First life sign.',

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOIDLIGHT SURVEY — SSV Cakrawala</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="Voidlight Survey: fly the survey skiff SSV Cakrawala, scan planets, run contracts and chart the sector"></canvas>
+
+  <header id="hud">
+    <div class="hud-group">
+      <span class="hud-item" id="hud-fuel">⛽ FUEL 100 / 100</span>
+      <span class="bar"><span class="bar-fill" id="hud-fuel-bar"></span></span>
+      <span class="hud-item" id="hud-hull">🛡 HULL 100 / 100</span>
+      <span class="bar"><span class="bar-fill" id="hud-hull-bar"></span></span>
+    </div>
+    <div class="hud-group">
+      <span class="hud-item" id="hud-credits">◈ 40 CR</span>
+      <span class="hud-item" id="hud-ore">⬢ ORE 0</span>
+      <span class="hud-item" id="hud-relics">✦ RELICS 0</span>
+    </div>
+    <div class="hud-group">
+      <span class="hud-item" id="hud-survey">SURVEY 0%</span>
+      <span class="hud-item" id="hud-sol">SOL 1</span>
+      <span class="hud-item" id="hud-score">SCORE 0</span>
+    </div>
+  </header>
+
+  <div id="flare-banner" class="flare-banner" role="alert"></div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <aside id="log-panel" aria-label="Captain's Log">
+    <h2>CAPTAIN'S LOG</h2>
+    <ul id="log-list"></ul>
+    <p class="controls">W thrust · A/D turn · S brake · E hold to scan · F dock · M mute · P pause</p>
+  </aside>
+
+  <section id="title-screen" class="overlay">
+    <h1>VOIDLIGHT<br>SURVEY</h1>
+    <p class="subtitle">Survey skiff <strong>SSV Cakrawala</strong> · Cakrawala Sector · Sol 1</p>
+    <p>Chart six worlds, run station contracts, and bring the survey home.
+    Fuel is finite. The deadlines are not.</p>
+    <p class="controls">W thrust · A/D turn · S brake · E hold to scan · F dock</p>
+    <button class="btn primary big" id="launch-btn">LAUNCH SURVEY</button>
+    <p class="muted">An original game: all art drawn in code, all sound synthesised live.</p>
+  </section>
+
+  <section id="station-panel" class="panel" aria-label="Station"></section>
+  <section id="end-screen" class="overlay" aria-label="Mission result"></section>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./js/main.js"></script>
+<script>
+  // The launch button is plain DOM, wired here so the module stays clean.
+  document.getElementById('launch-btn').addEventListener('click', function () {
+    document.getElementById('title-screen').classList.remove('open');
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter' }));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+/* VOIDLIGHT SURVEY — style.css
+   The interface fits the fiction: deep-space navy, survey amber, cyan scan
+   light. HUD on top, Captain's Log on the right, overlays centred. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #04060f;
+  color: #dfe8f2;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#app { position: fixed; inset: 0; }
+
+#game {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- HUD ---------------------------------------------------------------- */
+
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, rgba(4, 8, 18, 0.92), rgba(4, 8, 18, 0.55) 80%, transparent);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hud-group { display: flex; gap: 12px; align-items: center; }
+.hud-group:last-child { margin-left: auto; }
+
+.hud-item { white-space: nowrap; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+
+.bar {
+  display: inline-block;
+  width: 90px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #37e0ff;
+  border-radius: 4px;
+  transition: width 0.2s;
+}
+
+#hud-hull-bar { background: #8dff9e; }
+.bar-fill.low { background: #ff5a5a; }
+
+/* ---- flare banner + toast ------------------------------------------------ */
+
+.flare-banner {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.flare-banner.warn { background: rgba(120, 80, 0, 0.85); color: #ffd27f; border: 1px solid #ffb347; }
+.flare-banner.active { background: rgba(120, 20, 0, 0.9); color: #ffb3a0; border: 1px solid #ff5a3c; }
+
+.toast {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 20px;
+  background: rgba(4, 10, 22, 0.88);
+  border: 1px solid rgba(55, 224, 255, 0.45);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #cfefff;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 6;
+  pointer-events: none;
+  max-width: 80%;
+  text-align: center;
+}
+
+/* ---- Captain's Log -------------------------------------------------------- */
+
+#log-panel {
+  position: absolute;
+  top: 64px;
+  right: 14px;
+  width: 300px;
+  max-height: 560px;
+  padding: 12px 14px;
+  background: rgba(4, 10, 22, 0.82);
+  border: 1px solid rgba(120, 160, 220, 0.35);
+  border-radius: 8px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#log-panel h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: #9fd8ff;
+}
+
+#log-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#log-list li {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#log-list li:last-child { border-bottom: none; }
+.log-sol { color: #ffb347; font-weight: 700; margin-right: 6px; }
+.log-empty { color: rgba(223, 232, 242, 0.6); font-style: italic; }
+
+.controls {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: rgba(223, 232, 242, 0.65);
+  line-height: 1.5;
+}
+
+/* ---- overlays ------------------------------------------------------------- */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(3, 5, 12, 0.86);
+  z-index: 10;
+  padding: 24px;
+}
+
+.overlay.open { display: flex; }
+
+.overlay h1 {
+  margin: 0 0 8px;
+  font-size: 64px;
+  line-height: 0.95;
+  letter-spacing: 0.12em;
+  color: #eaf4ff;
+  text-shadow: 0 0 32px rgba(55, 224, 255, 0.55);
+}
+
+.overlay h2 {
+  margin: 0 0 10px;
+  font-size: 40px;
+  letter-spacing: 0.1em;
+  color: #eaf4ff;
+}
+
+.overlay p { max-width: 560px; font-size: 16px; line-height: 1.55; margin: 6px 0; }
+.subtitle { color: #9fd8ff; font-size: 15px; }
+.muted { color: rgba(223, 232, 242, 0.6); font-size: 13px; }
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 6px;
+  border: 1px solid rgba(120, 160, 220, 0.5);
+  background: rgba(20, 34, 58, 0.9);
+  color: #dfe8f2;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) { background: rgba(40, 60, 100, 0.9); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: #0e5f7a; border-color: #37e0ff; color: #eafcff; }
+.btn.primary:hover { background: #127a9c; }
+.btn.big { font-size: 18px; padding: 14px 34px; margin-top: 14px; }
+.btn.small { padding: 5px 10px; font-size: 13px; }
+
+/* ---- station panel -------------------------------------------------------- */
+
+.panel {
+  position: absolute;
+  top: 56px;
+  left: 20px;
+  width: 600px;
+  max-width: calc(100% - 40px);
+  max-height: calc(100% - 76px);
+  overflow-y: auto;
+  display: none;
+  padding: 20px 24px;
+  background: rgba(5, 12, 26, 0.96);
+  border: 1px solid rgba(55, 224, 255, 0.4);
+  border-radius: 10px;
+  z-index: 10;
+}
+
+.panel.open { display: block; }
+.panel h2 { margin: 0 0 4px; letter-spacing: 0.1em; color: #eaf4ff; }
+.panel h3 { margin: 18px 0 8px; font-size: 14px; letter-spacing: 0.14em; color: #9fd8ff; }
+
+.station-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 6px; }
+
+.contract-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #cfe0f2;
+  white-space: nowrap;
+}
+
+.tag.done { background: rgba(60, 160, 90, 0.3); color: #8dff9e; }
+.tag.failed { background: rgba(180, 50, 30, 0.3); color: #ff9a8a; }
+
+/* ---- score table ---------------------------------------------------------- */
+
+.score-table {
+  margin: 14px 0;
+  border-collapse: collapse;
+  font-size: 16px;
+  min-width: 420px;
+}
+
+.score-table td { padding: 6px 18px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.score-table td:last-child { text-align: right; font-weight: 700; }
+.score-table tr.total td { border-top: 2px solid #37e0ff; border-bottom: none; font-size: 19px; color: #9fd8ff; }

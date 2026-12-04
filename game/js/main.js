@@ -330,8 +330,10 @@ function update(dt) {
 function frame(now) {
   const dt = Math.min(0.05, (now - lastTime) / 1000);
   lastTime = now;
-  if (!paused) update(dt);
+  if (!paused && !shot) update(dt);
   followCamera(cam, game.ship.x, game.ship.y);
+  // Station shot: shift the view so the docked ship sits right of the panel.
+  if (shot === 'station') cam.x = Math.max(0, cam.x - 300);
   renderFrame(ctx, game, cam, now / 1000);
   if (game.status === 'complete' || game.status === 'gameover') {
     // End screen is drawn once, by the DOM, the first frame after the end.

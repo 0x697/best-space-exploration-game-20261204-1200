@@ -176,7 +176,7 @@ html, body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: rgba(3, 5, 12, 0.72);
+  background: rgba(3, 5, 12, 0.86);
   z-index: 10;
   padding: 24px;
 }
@@ -225,12 +225,11 @@ html, body {
 
 .panel {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 640px;
+  top: 56px;
+  left: 20px;
+  width: 600px;
   max-width: calc(100% - 40px);
-  max-height: calc(100% - 40px);
+  max-height: calc(100% - 76px);
   overflow-y: auto;
   display: none;
   padding: 20px 24px;

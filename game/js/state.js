@@ -4,7 +4,8 @@
 // rest of the game never has to know how any of it is stored.
 
 import { SHIP, SCORE, SOL_SECONDS, HAZARDS } from './config.js';
-import { buildSector, surveyPercent, discoveryCount } from './sector.js';
+import { buildSector } from './sector.js';
+import { surveyPercent, discoveryCount } from './scan.js';
 import { createShip } from './physics.js';
 import { createContracts, createUpgrades, expireContracts } from './contracts.js';
 
